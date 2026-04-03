@@ -52,27 +52,27 @@ If the interviewer wants a more polished answer, say:
 
 ### Structural vs Gate-Level
 
-- **Structural** is the broader idea.
-- **Gate-level** is usually a **specific kind of structural modeling**.
-- If you instantiate `and`, `or`, `not`, `buf`, etc., that is both **gate-level** and **structural**.
-- If you instantiate bigger building blocks such as `alu`, `mux4`, or `full_adder`, that is still **structural**, but not usually called **gate-level**.
+- `Structural` is the broader idea.
+- `Gate-level` is usually a specific kind of `structural` modeling.
+- If you instantiate `and`, `or`, `not`, `buf`, etc., that is both `gate-level` and `structural`.
+- If you instantiate bigger blocks like `alu`, `mux4`, or `full_adder`, that is still `structural`, but not usually called `gate-level`.
 
-Best interview line:
+Interview line:
 
-> Gate-level modeling is usually a subset of structural modeling. Structural means "connecting components," while gate-level means those components are actual logic primitives or a synthesized netlist.
+> Gate-level modeling is usually a subset of structural modeling. Structural means connecting components, while gate-level means those components are actual logic primitives or a synthesized netlist.
 
 ### Structural vs Hierarchical
 
-- **Hierarchical modeling** emphasizes building a design from **submodules**.
-- In practice, hierarchical code is usually also called **structural** because you are still describing interconnection.
-- So in interviews, treating **hierarchical modeling** as a common form of **structural modeling** is safe.
+- `Hierarchical` modeling means building a design from submodules.
+- In practice, hierarchical modeling is usually also treated as `structural` modeling.
+- Safe interview answer: hierarchical is a common form of structural modeling.
 
 ### Dataflow vs Behavioral
 
-- **Dataflow** uses **continuous assignments** like `assign y = a & b;`.
-- **Behavioral** uses **procedural blocks** like `always @(*) y = a & b;`.
-- Both can describe the **same combinational logic**, but the style and semantics differ.
-- Dataflow feels more like an equation; behavioral feels more like a procedure.
+- `Dataflow` uses continuous assignments like `assign y = a & b;`.
+- `Behavioral` uses procedural blocks like `always @(*) y = a & b;`.
+- Both can describe the same combinational logic.
+- Dataflow feels like an equation; behavioral feels like a procedure.
 
 Memory hook:
 
@@ -80,42 +80,42 @@ Memory hook:
 
 ### Behavioral vs RTL
 
-- **Behavioral** is a **style of writing** with procedural statements.
-- **RTL** is an **abstraction level**, not just a syntax style.
-- Most synthesizable RTL is written using **behavioral** `always` blocks, and sometimes **dataflow** assignments too.
-- So **behavioral** and **RTL** are related, but they are **not identical terms**.
+- `Behavioral` is a coding style.
+- `RTL` is an abstraction level.
+- Most synthesizable RTL is written using behavioral `always` blocks, and sometimes dataflow assignments too.
+- So behavioral and RTL are related, but they are not identical.
 
-Best interview line:
+Interview line:
 
-> RTL is an abstraction level about registers and combinational transfer between them; behavioral is the procedural style often used to write RTL.
+> RTL is about registers and combinational transfer between them; behavioral is the procedural style often used to write RTL.
 
 ### Behavioral vs Testbench-Style Behavioral
 
 - Not all behavioral Verilog is synthesizable.
-- A clocked `always @(posedge clk)` block can be RTL.
-- An `initial` block with delays like `#10` is usually **testbench-style behavioral**, not synthesizable design RTL.
+- `always @(posedge clk)` can be RTL.
+- `initial` blocks with delays like `#10` are usually testbench-style behavioral, not synthesizable RTL.
 
 ### Dataflow vs RTL
 
-- Dataflow code can be part of RTL when it describes synthesizable combinational logic.
-- But **dataflow alone** does not capture the full RTL picture when registers and clocked behavior matter.
-- So a short safe statement is: **dataflow can be used inside RTL, but RTL is broader**.
+- Dataflow can be part of RTL when it describes synthesizable combinational logic.
+- But dataflow alone does not describe the full RTL picture when clocks and registers are involved.
+- Safe line: dataflow can be used inside RTL, but RTL is broader.
 
 ## Fast Memory Notes
 
-- **Structural**: think **parts and wires**.
-- **Gate-level**: think **actual gates**.
-- **Hierarchical**: think **modules inside modules**.
-- **Dataflow**: think **equations**.
-- **Behavioral**: think **procedures**.
-- **RTL**: think **registers plus data movement between them**.
+- `Structural` = parts and wires
+- `Gate-level` = actual gates
+- `Hierarchical` = modules inside modules
+- `Dataflow` = equations
+- `Behavioral` = procedures
+- `RTL` = registers plus data movement
 
 ## Safe Interview Phrases
 
-- "Structural is the broad connection-based style; gate-level is the lower-level version of that style."
-- "Dataflow is expression-driven, usually with `assign`."
-- "Behavioral is procedure-driven, usually with `always` or `initial`."
-- "RTL is not exactly one of the classic three styles; it is an abstraction level, often written behaviorally."
+- Structural is the broad connection-based style; gate-level is the lower-level version of that style.
+- Dataflow is expression-driven, usually with `assign`.
+- Behavioral is procedure-driven, usually with `always` or `initial`.
+- RTL is not exactly one of the classic three styles; it is an abstraction level, often written behaviorally.
 
 ## Recommended Add-ons
 
